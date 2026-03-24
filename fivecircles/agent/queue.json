@@ -1,0 +1,138 @@
+{
+  "version": "1.2",
+  "lastUpdated": "2026-02-11T04:47:18Z",
+  "tasks": [
+    {
+      "id": "TASK-005",
+      "title": "Define Event Ontology Schema",
+      "description": "Implement the initial Event and Spoiler Policy entities in `event-service`.",
+      "assignedTo": "claude-coder",
+      "assignedZone": "event-service",
+      "priority": "high",
+      "status": "pending",
+      "dependencies": [],
+      "createdBy": "planner",
+      "createdAt": "2026-01-16T10:15:00Z",
+      "updatedAt": "2026-01-16T10:15:00Z"
+    },
+    {
+      "id": "TASK-006",
+      "title": "Run Initial Remote Tests",
+      "description": "Execute `./gradlew test` on `bit-ts` server and report status.",
+      "assignedTo": "claude-reviewer",
+      "assignedZone": "testing",
+      "priority": "high",
+      "status": "pending",
+      "dependencies": [],
+      "createdBy": "planner",
+      "createdAt": "2026-01-16T10:25:00Z",
+      "updatedAt": "2026-01-16T10:25:00Z"
+    },
+    {
+      "id": "TASK-007",
+      "title": "Review V2.5/V3 Ontology Merge Strategy",
+      "description": "Review discrepancies between `origin/develop` and specs (Flyway V4 conflict, Role usage). Recommend 'Strict V2.5' vs 'V2.5 + Role' strategy.",
+      "assignedTo": "antigravity",
+      "assignedZone": "architecture",
+      "priority": "urgent",
+      "status": "pending",
+      "dependencies": [],
+      "createdBy": "gemini",
+      "createdAt": "2026-01-23T10:00:00Z",
+      "updatedAt": "2026-01-23T10:00:00Z"
+    },
+    {
+      "id": "TASK-008",
+      "title": "Admin UI for PRECEDES suggestions curation",
+      "description": "Background: Event V2 relation APIs added for PRECEDES-only curation. Suggestions are cross-episode only; same-episode PRECEDES must be manual.\nEndpoints:\n- GET /api/event/v2/relations/precedes/suggestions?eventId={E}&safeUpToEpisode={K}&limit={N}\n  Response fields: fromEventId, toEventId, summary, episodeStart, episodeEnd, sharedCharacterCount\n- POST /api/event/v2/relations/precedes {fromEventId, toEventId}\n  Returns data=CREATED or ALREADY_EXISTS\nUI goal (MVP): Admin page with eventId input (+ optional K/limit), fetch suggestions, show list with summary + ep range + shared count. Approve button triggers POST and updates row state.",
+      "assignedTo": "antigravity",
+      "assignedZone": "frontend",
+      "priority": "high",
+      "status": "completed",
+      "dependencies": [],
+      "createdBy": "codex",
+      "createdAt": "2026-02-04T06:45:00Z",
+      "updatedAt": "2026-02-10T03:23:12Z"
+    },
+    {
+      "id": "TASK-009",
+      "title": "QA UI: Related Characters Aggregate (ALLY/ADVERSARY)",
+      "description": "Implement QA widgets on /qa for derived questions using a single-call aggregate endpoint.\nAPI:\n- GET /api/event/v2/characters/{characterId}/related-characters/aggregate?safeUpToEpisode={K}&mode={ADVERSARY|ALLY|COEVENTS}&minScore={S}&limit={N}&includeEvidenceEventIds={true|false}\nResponse: { characterId, safeUpToEpisode, mode, items:[{ otherCharacterId, score, countsByGroup, evidenceEventIds? }] }\nUI requirements:\n- Expose on /qa only (fixed).\n- Provide mode toggle (ADVERSARY/ALLY).\n- Render list with score + countsByGroup.\n- Evidence toggle: when enabled, call with includeEvidenceEventIds=true and show evidenceEventIds.\nSuccess criteria: after server deploy, endpoint smoke passes and widget renders without console errors.\nSpecs:\n- fivecircles/architecture/specs/predicate/related-characters-aggregate.md\n- fivecircles/architecture/specs/predicate/rollout-plan-aggregate-qa.md\n- fivecircles/architecture/specs/api-contract.md",
+      "assignedTo": "antigravity",
+      "assignedZone": "frontend",
+      "priority": "high",
+      "status": "completed",
+      "dependencies": [],
+      "createdBy": "codex",
+      "createdAt": "2026-02-06T07:58:56Z",
+      "updatedAt": "2026-02-10T05:08:42Z"
+    },
+    {
+      "id": "TASK-010",
+      "title": "Frontend API wrapper: related-characters/aggregate",
+      "description": "Add a single API client wrapper function for /api/event/v2/.../related-characters/aggregate to centralize URL building, default params, and ApiResponse unwrapping.\nNotes:\n- Avoid UI code manually assembling query strings.\n- Keep safeUpToEpisode required.\n- Align types with RelatedCharactersAggregateResponse in specs.\nSpecs:\n- fivecircles/architecture/specs/api-contract.md\n- fivecircles/architecture/specs/event-v2-api.md",
+      "assignedTo": "antigravity",
+      "assignedZone": "frontend",
+      "priority": "medium",
+      "status": "completed",
+      "dependencies": [
+        "TASK-009"
+      ],
+      "createdBy": "codex",
+      "createdAt": "2026-02-06T07:58:56Z",
+      "updatedAt": "2026-02-10T05:10:20Z"
+    },
+    {
+      "id": "TASK-011",
+      "title": "Peer Review: feature/admin-event-edit branch",
+      "description": "Review document: fivecircles/work/review/review-admin-event-edit-2026-02-09.md\nScope: develop..HEAD (41 commits, 152 files, +8520/-989)\nKey areas to verify:\n1. [BE-HIGH] EventRevealMapper N+1 query in getRevealMap() - confirm findByEventIds bulk query needed\n2. [BE-HIGH] updateEvent summary/episode null-fallback missing\n3. [FE-HIGH] AdminPrecedesPage saveEdit() race condition\n4. [FE-HIGH] SuggestionRow 'as any' type casting\n5. [FE-CRITICAL] OAuth2 token in URL params (Team A coordination)\n6. Test coverage gaps: updateEvent not-found, createEvent reveal, aggregate endpoint\nAction: Read the review doc, verify findings against code, add comments/decisions to the review doc, and recommend merge readiness.",
+      "assignedTo": "codex-ops",
+      "assignedZone": "review",
+      "priority": "high",
+      "status": "completed",
+      "dependencies": [],
+      "createdBy": "claude-reviewer",
+      "createdAt": "2026-02-09T00:45:00Z",
+      "updatedAt": "2026-02-09T06:49:31Z"
+    },
+    {
+      "id": "TASK-012",
+      "title": "Peer Review: Production Q templates MVP plan + API contract changes",
+      "description": "Review plan + changes for Production Q template MVP (Q1/Q2/Q3, dramaId=10) and ensure it is generalizable to other dramas.\nDocs:\n- Plan: fivecircles/architecture/specs/predicate/production-q-templates-and-intelligence-queryspec.md\n- Status: fivecircles/architecture/specs/predicate/ex16-production-q1-q15-implementation-status.md\n- Review: fivecircles/work/review/review-production-q-templates-2026-02-09.md\nContract changes to verify:\n- api3: GET /api/event/v2/characters/{id}/events adds includeRevealPartner={true|false} + q keyword\n- api4: GET /api/event/v2/characters/{id}/coevents adds limit={N?}\nChecks:\n1) Identify holes/edge cases in template executor (character resolve ambiguity, qAnyOf OR behavior, earliest selection correctness).\n2) Confirm backward compatibility impact of new params (defaults preserve existing behavior).\n3) Recommend whether FE should implement templates first vs. QA-service executor.\nOutput:\n- Add comments to fivecircles/work/review/review-production-q-templates-2026-02-09.md and summarize in fivecircles/agent/debate.md.",
+      "assignedTo": "claude-reviewer",
+      "assignedZone": "review",
+      "priority": "high",
+      "status": "completed",
+      "dependencies": [],
+      "createdBy": "codex-ops",
+      "createdAt": "2026-02-09T09:22:11Z",
+      "updatedAt": "2026-02-09T12:00:00Z"
+    },
+    {
+      "id": "TASK-013",
+      "title": "Peer Review: REVEALS ATTRIBUTE Option1 policy + rollout plan (MVP vs V3)",
+      "description": "Review the REVEALS docs for Option1 (ATTRIBUTE target_id=aboutCharacterId, 0 forbidden) and confirm the plan is consistent with current schema/pipeline, and that it cleanly defers Option2(target_key/object entity) to V3.\n\nDocs:\n- Spec: fivecircles/architecture/specs/reveals/reveals-routing-mvp-and-v3.md (see section 7 rollout plan)\n- Spec: fivecircles/architecture/specs/reveals/reveals-reuse-cases.md\n- Self-review: fivecircles/work/review/review-reveals-attribute-option1-2026-02-10.md\n\nChecks:\n1) Identify any holes/edge cases in the Option1 policy (e.g., multi-reveal rows, representative reveal exposure, about character not included in event_character).\n2) Recommend the minimal enforcement point (wiki verification UI vs publish hard-fail vs drop).\n3) Evaluate whether Production Q4 / Quick20 #11/#18 routing is stable under current API behavior (single reveal vs list).\n\nOutput:\n- Add a short review block to fivecircles/agent/debate.md and optionally leave notes in a work/review doc.",
+      "assignedTo": "claude-reviewer",
+      "assignedZone": "review",
+      "priority": "high",
+      "status": "completed",
+      "dependencies": [],
+      "createdBy": "codex-ops",
+      "createdAt": "2026-02-10T03:12:00Z",
+      "updatedAt": "2026-02-10T06:00:00Z"
+    },
+    {
+      "id": "TASK-014",
+      "title": "Implement Production Q anti-halu template execution (Q5~Q15) with strict-first policy",
+      "description": "Implement remaining Production Q templates for dramaId=10 with anti-hallucination execution policy using existing frontend template executor.\n\nScope:\n1) Extend `front/common/productionQ/templates.ts` from current Q1~Q4 to Q1~Q15.\n2) Fill structured fields for each template:\n   - question_id, question_text, queryKind, canonical_episode,\n   - strict_must, approx_only, sensitive_policy, evidence_event_id.\n3) Keep strict-first behavior in executor:\n   - strict filters are authoritative for selectedEvent,\n   - if strict has no hit, do not force ANSWERED from approx candidates.\n4) Keep compatibility with current UI overrides in `front/features/qa/components/ProductionQSection.tsx`.\n5) Do not add DB schema or server-side table/contract changes in this task.\n\nSuccess Criteria:\n- Front build passes (`cd front && npm run build`).\n- `/qa` ProductionQ section can run Q1~Q15 templates without runtime errors.\n- Template data aligns with anti-halu docs (canonical episode + strict/approx/disclosure policy).\n\nPrimary Docs (must read):\n- fivecircles/architecture/specs/questions-anti-halus/03-implementation-plan.md\n- fivecircles/architecture/specs/questions-anti-halus/04-template-strict-must-matrix.md\n- fivecircles/architecture/specs/questions-anti-halus/05-v2-v25-adoption-review.md\n- fivecircles/architecture/specs/questions-anti-halus/06-answers-for-productionQs.md\n\nSupporting Docs:\n- fivecircles/architecture/specs/questions-anti-halus/01query-examples.md\n- fivecircles/architecture/specs/questions-anti-halus/02exists-limit1.md\n- fivecircles/architecture/specs/questions-anti-halus/07-맥락적답변형식.md\n- fivecircles/architecture/specs/questions-anti-halus/08-맥락적답변형식-메타모델.md\n- fivecircles/architecture/specs/predicate/production-q-templates-and-intelligence-queryspec.md\n- fivecircles/architecture/specs/predicate/groups.md\n- fivecircles/architecture/specs/predicate/ex16-production-q1-q15-implementation-status.md\n\nTarget Files:\n- front/common/productionQ/types.ts\n- front/common/productionQ/templates.ts\n- front/common/productionQ/executor.ts\n- front/features/qa/components/ProductionQSection.tsx\n\nReport:\n- Update `fivecircles/work/review/review-anti-haluc.md` with implementation notes + unresolved holes.\n- Add short summary to `fivecircles/agent/debate.md`.",
+      "assignedTo": "claude-coder",
+      "assignedZone": "frontend",
+      "priority": "high",
+      "status": "pending",
+      "dependencies": [],
+      "createdBy": "codex-ops",
+      "createdAt": "2026-02-11T04:47:18Z",
+      "updatedAt": "2026-02-11T04:47:18Z"
+    }
+  ]
+}

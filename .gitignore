@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.DS_Store
+build/
+dist/
+resources/data/*
+!resources/data/.gitkeep
+data/app.db
+data/generated/*.xlsx
+data/raw_upload/*
+data/converted/*
+!data/generated/.gitkeep
+!data/raw_upload/.gitkeep
+!data/converted/.gitkeep

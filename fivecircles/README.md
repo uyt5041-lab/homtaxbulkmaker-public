@@ -46,49 +46,13 @@ This project’s design and governance documents are licensed under **CC BY 4.0*
 "다음 요구사항을 확인하고 투두리스트 업데이트 후 workpolicy에 따른 사이클대로 개발 진행해라:
 {요구사항-적기}"
 
-- 멀티에이전트 협업용 옵션:
-경로 `fivecircles/agent/prompts` 에 있는 프롬프트들을 참고하여 사용할 수 있습니다.
-
-기본 구조:
-  fivecircles/agent/
-  ├── configs/
-  │   ├── planner-gemini.json   # 조율자 (전체 지휘)
-  │   ├── coder-claude.json     # 구현자 (event, spoiler-policy, qa)
-  │   ├── ops-codex.json        # 운영자 (deploy, git, docs)
-  │   └── reviewer-claude.json  # 검토자 (리뷰, 테스트)
-  ├── collaboration-protocol.md  # [업데이트됨]
-  └── ...
-
-  역할 요약
-  ┌──────────────┬────────┬──────────┬───────────────────────────────────────┐
-  │    Alias     │ Agent  │   역할    │                 담당                   │
-  ├──────────────┼────────┼──────────┼───────────────────────────────────────┤
-  │ agent-plan   │ Gemini │ Planner  │ 전체 조율, 태스크 분배                     │
-  ├──────────────┼────────┼──────────┼───────────────────────────────────────┤
-  │ agent-code   │ Claude │ Coder    │ event, spoiler-policy, qa 서비스 코딩    │
-  ├──────────────┼────────┼──────────┼───────────────────────────────────────┤
-  │ agent-codex  │ Codex  │ Ops      │ Deploy, Git, 문서 편집                  │
-  ├──────────────┼────────┼──────────┼───────────────────────────────────────┤
-  │ agent-review │ Claude │ Reviewer │ 코드 리뷰, 테스트                         │
-  └──────────────┴────────┴──────────┴───────────────────────────────────────┘
-  작업 흐름
-
-  사용자 → Planner(Gemini)
-                ↓ 지시
-      ┌─────────┼─────────┐
-      ↓         ↓         ↓
-   Coder     Ops      Reviewer
-  (Claude)  (Codex)   (Claude)
-
+공개 저장소에서는 개인 로컬 경로, 운영 서버 별칭, 토큰 설정이 섞인 내부 멀티에이전트 설정 파일은 제외했습니다.
 
 중요! 스펙은 항상 최신으로 유지하고 바꿀때마다 인지시켜줘야 합니다.
-
 
 새로운 세션(에이전트)를 불러와도 fivecircles/readme.md를 읽고 시작하면 컨텍스트 로스를 최소화하여 사용가능합니다.
 
 추가 업데이트 의견: (아래에 적어주세요)
-
--mcp 서버 기본설정 공유
 
 ---
 
@@ -112,6 +76,5 @@ This project’s design and governance documents are licensed under **CC BY 4.0*
 | **테스트 실행 (Test Exec)** | `protocol_test_execution.md` | `"테스트 실행"` | `test-front/server-policy`를 참조하여 규정된 환경과 명령어로 테스트를 수행합니다. |
 | **동료 리뷰 (Peer Review)** | `protocol_peer_review.md` | `"리뷰해줘"` | `debate.md`와 참조된 문서를 읽고 정합성, 안전성, 완성도를 평가하여 피드백을 남깁니다. |
 | **배포 (Deploy)** | `protocol_deploy.md` | `"배포해"` | 프론트엔드 빌드 상태를 점검하고 Vercel 배포(Push/CLI)를 트리거합니다. |
-| **서버 배포 (Deploy Server)** | `protocol_deploy_server.md` | `"서버 배포해"` | SSH를 통해 테스트 서버에 배포(`git pull` & `docker compose up`)를 수행합니다. |
 | **스코어링 (Scoring)** | `protocol_agent_scoring.md` | (울트라 기록에 포함) | 작업 성과를 정량적으로 평가하고 `log-score.md`에 기록합니다. |
 | **톺아보기 (Read Log)** | `protocol_read_log_setup.md` | `"톺아보기"` | 로그(update, todo, sync)를 읽고 최근 변경사항(예: 포트변경)을 분석하여 다음 작업을 설정합니다. |
